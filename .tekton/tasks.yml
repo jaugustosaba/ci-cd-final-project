@@ -1,4 +1,4 @@
-apiVersion: tekton/v1beta1
+apiVersion: tekton.dev/v1beta1
 kind: Task
 metadata:
   name: cleanup
@@ -35,7 +35,7 @@ spec:
 
 ---
 
-apiVersion: tekton/v1beta1
+apiVersion: tekton.dev/v1beta1
 kind: Task
 metadata:
   name: nose
@@ -43,10 +43,10 @@ spec:
   workspaces:
     - name: source
   params:
-    name: arg
-    description: Arguments to pass to nose
-    type: string
-    defaul: "-v"
+    - name: args
+      description: Arguments to pass to nose
+      type: string
+      default: "-v"
   steps:
     - name: nosetests
       image: python:3.9-slim
@@ -57,4 +57,3 @@ spec:
         python -m pip install --upgrade pip wheel
         pip install -r requirements.txt
         nosetests $(params.args)
-        
